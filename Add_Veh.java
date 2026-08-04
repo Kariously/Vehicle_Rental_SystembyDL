@@ -13,7 +13,7 @@ public class Add_Veh {
             return false;
         }
 
-        return input.trim().matches("^[a-zA-Z]+");
+        return input.trim().matches("[a-zA-Z]+");
     }
 
     private String getValidString(String fin) {
@@ -47,8 +47,7 @@ public class Add_Veh {
         return res;
     }
 
-    public Add_Veh(String veh_type, String plate_num, String mod, double baseperday, boolean avail) {
-        // Initialization
+    public void add(String veh_type, String plate_num, String mod, double baseperday, boolean avail) {
         try {
             this.veh_type.add(getValidString(veh_type));
             this.plate_num.add(plate_num);
@@ -60,23 +59,23 @@ public class Add_Veh {
         }
     }
 
-    ArrayList<String> getType() {
+    public ArrayList<String> getType() {
         return veh_type;
     }
 
-    ArrayList<String> getPlate() {
+    public ArrayList<String> getPlate() {
         return plate_num;
     }
 
-    ArrayList<String> getModel() {
+    public ArrayList<String> getModel() {
         return mod;
     }
 
-    ArrayList<Double> getBasePerDay() {
+    public ArrayList<Double> getBasePerDay() {
         return baseperday;
     }
 
-    ArrayList<Boolean> getAvail() {
+    public ArrayList<Boolean> getAvail() {
         return avail;
     }
 }

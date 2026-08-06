@@ -38,7 +38,7 @@ public class View_Veh {
             String baseStr = String.format("%.2f", baserate.get(i));
             basewidth = Math.max(basewidth, baseStr.length());
 
-            String availStr = avail.get(i) ? "Yes" : "No";
+            String availStr = avail.get(i) ? "YES" : "NO";
             availwidth = Math.max(availwidth, availStr.length());
         }
 
@@ -56,7 +56,7 @@ public class View_Veh {
 
         for (int i = 0; i < type.size(); i++) {
             String baseStr = String.format("%.2f", baserate.get(i));
-            String availStr = avail.get(i) ? "Yes" : "No";
+            String availStr = avail.get(i) ? "YES" : "NO";
 
             String row = "| " + center(type.get(i), typewidth) + " | " + center(plate.get(i), platewidth)
                     + " | " + center(model.get(i), modwidth) + " | " + center(baseStr, basewidth)

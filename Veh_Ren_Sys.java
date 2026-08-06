@@ -88,7 +88,7 @@ public class Veh_Ren_Sys {
         while (Again) {
             System.out.print(prompt);
             String input = sc.nextLine();
-            res = Double.parseDouble(input);;
+            res = Double.parseDouble(input);
             if (res>0) {
                 Again = false;
             } else {
@@ -104,14 +104,14 @@ public class Veh_Ren_Sys {
             return false;
         }
 
-        String trimmed = input.trim();
+        String trimmed = input.trim().toUpperCase();
 
         if (!trimmed.matches("^[A-Z]{3}[\\s-]?[0-9]{4}$")) {
             return false;
         }
 
-        for (int i = 0; i < existingplatenum.size(); i++) {
-            if (existingplatenum.get(i).equalsIgnoreCase(trimmed)) {
+        for (String s : existingplatenum) {
+            if (s.equalsIgnoreCase(trimmed)) {
                 return false;
             }
         }
@@ -140,14 +140,14 @@ public class Veh_Ren_Sys {
             return false;
         }
 
-        String trimmed = input.trim();
+        String trimmed = input.trim().toUpperCase();
 
         if (!trimmed.matches("^[A-Z]{2}[\\s-]?[0-9]{5}$")) {
             return false;
         }
 
-        for (int i = 0; i < existingplatenum.size(); i++) {
-            if (existingplatenum.get(i).equalsIgnoreCase(trimmed)) {
+        for (String s : existingplatenum) {
+            if (s.equalsIgnoreCase(trimmed)) {
                 return false;
             }
         }
@@ -194,8 +194,8 @@ public class Veh_Ren_Sys {
             return false;
         }
 
-        for (int i = 0; i < existingplatenum.size(); i++) {
-            if (existingplatenum.get(i).equalsIgnoreCase(trimmed)) {
+        for (String s : existingplatenum) {
+            if (s.equalsIgnoreCase(trimmed)) {
                 return false;
             }
         }
@@ -219,6 +219,27 @@ public class Veh_Ren_Sys {
         return res;
     }
 
+    public static boolean isValidInteger(String input) {
+        if (input == null || input.trim().isEmpty()) return false;
+        return input.trim().matches("\\d+");
+    }
+
+    public static int getValidInt(Scanner sc, String prompt) {
+        int result = 0;
+        boolean isAgain = true;
+        while (isAgain) {
+            System.out.print(prompt);
+            String input = sc.nextLine();
+            result = Integer.parseInt(input.trim());
+            if (isValidInteger(input)) {
+                isAgain = false;
+            } else {
+                System.out.println("Invalid input. Please enter a whole number.");
+            }
+        }
+        return result;
+    }
+
     public static void main(String[] args) {
         Scanner sc = new Scanner(System.in);
 
@@ -227,7 +248,7 @@ public class Veh_Ren_Sys {
         String plate_num = "";
         String mod;
         double baseperday;
-        boolean avail = true;
+        boolean avail;
         String placeplate;
         int numofdays;
         Add_Veh adder = new Add_Veh();
@@ -249,13 +270,13 @@ public class Veh_Ren_Sys {
             switch (choice) {
                 case 1:
                     System.out.println("\n=== ADD VEHICLE ===");
-                    veh_type = getValidType(sc, "Enter vehicle type: ", "Car|Van|Motorcycle");
+                    veh_type = getValidType(sc, "Enter vehicle type: ", "Car|Van|Motorcycle").toUpperCase();
                     if (veh_type.equalsIgnoreCase("car")) {
-                        plate_num = getPlateNumforCar(sc, "Enter plate number: ", adder.getPlate());
+                        plate_num = getPlateNumforCar(sc, "Enter plate number(LLL-DDDD; allow spaces/no space): ", adder.getPlate()).toUpperCase();
                     } else if (veh_type.equalsIgnoreCase("motorcycle")) {
-                        plate_num = getPlateNumforMotor(sc, "Enter plate number: ", adder.getPlate());
+                        plate_num = getPlateNumforMotor(sc, "Enter plate number(LL-DDDDD; allow spaces/no space): ", adder.getPlate()).toUpperCase();
                     }
-                    mod = getValidString(sc, "Enter the model of the car: ");
+                    mod = getValidString(sc, "Enter the model of the car: ").toUpperCase();
                     baseperday = getValidBase(sc, "Enter the base rate per day: ");
                     avail = true;
                     adder.add(veh_type, plate_num, mod, baseperday, avail);
@@ -269,7 +290,7 @@ public class Veh_Ren_Sys {
                 case 3:
                     System.out.println("\n=== RENT A VEHICLE ====");
                     placeplate = getValidPlateNum(sc, "Enter plate number: ", adder.getPlate());
-                    numofdays = sc.nextInt();
+                    numofdays = getValidInt(sc, "Enter the number of days for rental (1-31 days): ");
                     renter.rent(adder.getPlate(), adder.getBasePerDay(), adder.getAvail(), placeplate, numofdays);
                     System.out.println("=====================\n");
                     break;
@@ -277,6 +298,10 @@ public class Veh_Ren_Sys {
                     System.out.println("\n=== RETURN A VEHICLE ===");
                     placeplate = sc.nextLine();
                     returner.ret_veh(adder.getPlate(), adder.getAvail(), placeplate);
+                    break;
+                case 5:
+                    System.out.println("Thank you for using our service!");
+                    exit = false;
                     break;
             }
         }

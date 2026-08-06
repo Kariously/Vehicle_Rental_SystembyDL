@@ -14,7 +14,7 @@ public class View_Veh {
                         ArrayList<Double> baserate, ArrayList<Boolean> avail) {
 
         if (type.isEmpty()) {
-            System.out.println("No vehicles in the roster yet.\n");
+            System.out.println("No vehicles in the roster yet.");
             return;
         }
 

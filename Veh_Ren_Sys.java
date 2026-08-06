@@ -99,13 +99,12 @@ public class Veh_Ren_Sys {
         return res;
     }
 
-    public static boolean parseYesNo(String input) {
+    public static boolean isPlateNum(String input) {
         if (input == null || input.trim().isEmpty()) {
             return false;
         }
-        input = input.toLowerCase();
 
-        return input.equals("y") || input.equals("n");
+        return input.trim().matches("")
     }
 
     public static boolean getAvailability(Scanner sc, String prompt) {
@@ -139,9 +138,12 @@ public class Veh_Ren_Sys {
         String mod;
         double baseperday;
         boolean avail;
+        String placeplate;
+        int numofdays;
         Add_Veh adder = new Add_Veh();
         View_Veh viewer = new View_Veh();
-
+        Rent_Veh renter = new Rent_Veh();
+        Return_Veh returner = new Return_Veh();
         while (exit) {
             System.out.println("=== VEHICLE RENTAL SYSTEM ===");
 
@@ -151,7 +153,6 @@ public class Veh_Ren_Sys {
                     [3] Rent Vehicle
                     [4] Return Vehicle
                     [5] Exit""");
-
 
             int choice = getValidChoice(sc, "Enter choice: ");
 
@@ -168,9 +169,22 @@ public class Veh_Ren_Sys {
                     System.out.println("=====================\n");
                     break;
                 case 2:
-                    System.out.println("\n=== CAR ROSTER ===");
+                    System.out.println("\n=== VEHICLE ROSTER ===");
                     viewer.showAll(adder.getType(), adder.getPlate(), adder.getModel(), adder.getBasePerDay(), adder.getAvail());
                     System.out.println("=====================\n");
+                    break;
+                case 3:
+                    System.out.println("\n=== RENT A VEHICLE ====");
+                    placeplate = sc.nextLine();
+                    numofdays = sc.nextInt();
+                    renter.rent(adder.getPlate(), adder.getBasePerDay(), adder.getAvail(), placeplate, numofdays);
+                    System.out.println("=====================\n");
+                    break;
+                case 4:
+                    System.out.println("\n=== RETURN A VEHICLE ===");
+                    placeplate = sc.nextLine();
+                    returner.ret_veh(adder.getPlate(), adder.getAvail(), placeplate);
+                    break;
             }
         }
     }

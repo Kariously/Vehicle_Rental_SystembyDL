@@ -1,7 +1,14 @@
 import java.util.ArrayList;
+import java.util.Scanner;
 
 public class Rent_Veh {
-    void rent(ArrayList<Vehicle> vehicles, String foundplate, int numofdays) {
+    void rent(ArrayList<Vehicle> vehicles, Scanner sc) {
+        View_Veh viewer = new View_Veh();
+        viewer.showAvailable(vehicles);
+
+        String foundplate = Veh_Ren_Sys.getValidPlateNum(sc, "Enter plate number: ");
+        int numofdays = Veh_Ren_Sys.getValidInt(sc, "Enter the number of days for rental (1-31 days): ", 1, 31);
+
         for (Vehicle v : vehicles) {
             if (v.getPlateNum().equalsIgnoreCase(foundplate)) {
                 if (v.isAvailable()) {

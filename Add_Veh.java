@@ -3,10 +3,6 @@ import java.util.ArrayList;
 public class Add_Veh {
     private ArrayList<Vehicle> vehicles = new ArrayList<Vehicle>();
 
-    // Data reaching this class is already validated in Veh_Ren_Sys before
-    // being passed in, so this class's only job is to build the right
-    // subclass and store it.
-
     public void addCar(String plateNum, String model, double baseRate, boolean available, int seats) {
         vehicles.add(new Car(plateNum, model, baseRate, available, seats));
     }
@@ -23,7 +19,6 @@ public class Add_Veh {
         return vehicles;
     }
 
-    // Convenience list, used for plate-number duplicate checks and lookups
     public ArrayList<String> getPlateNumbers() {
         ArrayList<String> plates = new ArrayList<String>();
         for (Vehicle v : vehicles) {

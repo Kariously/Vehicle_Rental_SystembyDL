@@ -247,8 +247,6 @@ public class Veh_Ren_Sys {
         String plate_num = "";
         String mod;
         double baseperday;
-        String placeplate;
-        int numofdays;
         int carseats = 0;
         int cc = 0;
         double cargo = 0;
@@ -291,7 +289,7 @@ public class Veh_Ren_Sys {
 
                     } else if (veh_type.equalsIgnoreCase("van")) {
                         plate_num = getPlateNumforCar(sc, "Enter plate number(LLL-DDDD; allow spaces/no space): ", adder.getPlateNumbers()).toUpperCase();
-                        cargo = getValidInt(sc, "Enter the cargo capacity (kg) for the van: ", 3, 15);
+                        cargo = getValidBase(sc, "Enter the cargo capacity (kg) for the van: ");
                         mod = getValidString(sc, "Enter the model of the vehicle: ").toUpperCase();
                         baseperday = getValidBase(sc, "Enter the base rate per day: ");
                         adder.addVan(plate_num, mod, baseperday, true, cargo);
@@ -308,16 +306,13 @@ public class Veh_Ren_Sys {
 
                 case 3:
                     System.out.println("\n=== RENT A VEHICLE ====");
-                    placeplate = getValidPlateNum(sc, "Enter plate number: ");
-                    numofdays = getValidInt(sc, "Enter the number of days for rental (1-31 days): ", 1, 31);
-                    renter.rent(adder.getVehicles(), placeplate, numofdays);
+                    renter.rent(adder.getVehicles(), sc);
                     System.out.println("=====================\n");
                     break;
 
                 case 4:
                     System.out.println("\n=== RETURN A VEHICLE ===");
-                    placeplate = getValidPlateNum(sc, "Enter plate number: ");
-                    returner.ret_veh(adder.getVehicles(), placeplate);
+                    returner.ret_veh(adder.getVehicles(), sc);
                     break;
 
                 case 5:

@@ -6,10 +6,6 @@ public class Motorcycle extends Vehicle {
         this.cc = cc;
     }
 
-    public int getCc() {
-        return cc;
-    }
-
     @Override
     public String getExtraInfo() {
         return cc + " CC";

@@ -2,7 +2,6 @@ import java.util.ArrayList;
 
 public class View_Veh {
 
-    // Centers a string within a given width, padding with spaces on both sides
     private String center(String s, int width) {
         int padding = width - s.length();
         int padLeft = padding / 2;
@@ -10,10 +9,9 @@ public class View_Veh {
         return " ".repeat(padLeft) + s + " ".repeat(padRight);
     }
 
-    public void showAll(ArrayList<String> type, ArrayList<String> plate, ArrayList<String> model,
-                        ArrayList<Double> baserate, ArrayList<Boolean> avail) {
+    public void showAll(ArrayList<Vehicle> vehicles) {
 
-        if (type.isEmpty()) {
+        if (vehicles.isEmpty()) {
             System.out.println("No vehicles in the roster yet.");
             return;
         }
@@ -23,44 +21,46 @@ public class View_Veh {
         String modelHeader = "Model";
         String baseHeader = "Base Rate/Day";
         String availHeader = "Available";
+        String extraHeader = "Details";
 
         int typewidth = typeHeader.length();
         int platewidth = plateHeader.length();
         int modwidth = modelHeader.length();
         int basewidth = baseHeader.length();
         int availwidth = availHeader.length();
+        int extrawidth = extraHeader.length();
 
-        for (int i = 0; i < type.size(); i++) {
-            typewidth = Math.max(typewidth, type.get(i).length());
-            platewidth = Math.max(platewidth, plate.get(i).length());
-            modwidth = Math.max(modwidth, model.get(i).length());
+        for (Vehicle v : vehicles) {
+            typewidth = Math.max(typewidth, v.getType().length());
+            platewidth = Math.max(platewidth, v.getPlateNum().length());
+            modwidth = Math.max(modwidth, v.getModel().length());
 
-            String baseStr = String.format("%.2f", baserate.get(i));
+            String baseStr = String.format("%.2f", v.getBaseRate());
             basewidth = Math.max(basewidth, baseStr.length());
 
-            String availStr = avail.get(i) ? "YES" : "NO";
+            String availStr = v.isAvailable() ? "YES" : "NO";
             availwidth = Math.max(availwidth, availStr.length());
+
+            extrawidth = Math.max(extrawidth, v.getExtraInfo().length());
         }
 
-        // Build header row using center-padding
         String headerRow = "| " + center(typeHeader, typewidth) + " | " + center(plateHeader, platewidth)
                 + " | " + center(modelHeader, modwidth) + " | " + center(baseHeader, basewidth)
-                + " | " + center(availHeader, availwidth) + " |";
+                + " | " + center(availHeader, availwidth) + " | " + center(extraHeader, extrawidth) + " |";
 
-        // Separator matches the ACTUAL header row length, no guesswork
         String separator = "-".repeat(headerRow.length());
 
         System.out.println(separator);
         System.out.println(headerRow);
         System.out.println(separator);
 
-        for (int i = 0; i < type.size(); i++) {
-            String baseStr = String.format("%.2f", baserate.get(i));
-            String availStr = avail.get(i) ? "YES" : "NO";
+        for (Vehicle v : vehicles) {
+            String baseStr = String.format("%.2f", v.getBaseRate());
+            String availStr = v.isAvailable() ? "YES" : "NO";
 
-            String row = "| " + center(type.get(i), typewidth) + " | " + center(plate.get(i), platewidth)
-                    + " | " + center(model.get(i), modwidth) + " | " + center(baseStr, basewidth)
-                    + " | " + center(availStr, availwidth) + " |";
+            String row = "| " + center(v.getType(), typewidth) + " | " + center(v.getPlateNum(), platewidth)
+                    + " | " + center(v.getModel(), modwidth) + " | " + center(baseStr, basewidth)
+                    + " | " + center(availStr, availwidth) + " | " + center(v.getExtraInfo(), extrawidth) + " |";
 
             System.out.println(row);
         }

@@ -250,6 +250,7 @@ public class Veh_Ren_Sys {
         int carseats = 0;
         int cc = 0;
         double cargo = 0;
+        int counter =0;
 
         Add_Veh adder = new Add_Veh();
         View_Veh viewer = new View_Veh();
@@ -271,6 +272,7 @@ public class Veh_Ren_Sys {
             switch (choice) {
                 case 1:
                     System.out.println("\n=== ADD VEHICLE ===");
+                    counter+=1;
                     veh_type = getValidType(sc, "Enter vehicle type: ", "Car|Van|Motorcycle");
 
                     if (veh_type.equalsIgnoreCase("car")) {
@@ -306,12 +308,22 @@ public class Veh_Ren_Sys {
 
                 case 3:
                     System.out.println("\n=== RENT A VEHICLE ====");
+                    if (counter==0) {
+                        System.out.println("No Vehicles Added for Rent!");
+                        System.out.println("=====================\n");
+                        break;
+                    }
                     renter.rent(adder.getVehicles(), sc);
                     System.out.println("=====================\n");
                     break;
 
                 case 4:
                     System.out.println("\n=== RETURN A VEHICLE ===");
+                    if (counter==0) {
+                        System.out.println("No Vehicles Added for Returning!");
+                        System.out.println("=====================\n");
+                        break;
+                    }
                     returner.ret_veh(adder.getVehicles(), sc);
                     break;
 

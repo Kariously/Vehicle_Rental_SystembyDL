@@ -3,8 +3,6 @@ import java.util.Scanner;
 
 public class Return_Veh {
     void ret_veh(ArrayList<Vehicle> vehicles, Scanner sc) {
-        View_Veh viewer = new View_Veh();
-        viewer.showUnavailable(vehicles);
 
         String foundplate = Veh_Ren_Sys.getValidPlateNum(sc, "Enter plate number: ");
 

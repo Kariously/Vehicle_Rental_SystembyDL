@@ -68,38 +68,4 @@ public class View_Veh {
         System.out.println(separator);
         System.out.println();
     }
-
-    public void showAvailable(ArrayList<Vehicle> vehicles) {
-        ArrayList<Vehicle> filtered = new ArrayList<Vehicle>();
-        for (Vehicle v : vehicles) {
-            if (v.isAvailable()) {
-                filtered.add(v);
-            }
-        }
-
-        System.out.println("--- Available Vehicles ---");
-        if (filtered.isEmpty()) {
-            System.out.println("No vehicles are currently available.");
-            System.out.println();
-            return;
-        }
-        showAll(filtered);
-    }
-
-    public void showUnavailable(ArrayList<Vehicle> vehicles) {
-        ArrayList<Vehicle> filtered = new ArrayList<Vehicle>();
-        for (Vehicle v : vehicles) {
-            if (!v.isAvailable()) {
-                filtered.add(v);
-            }
-        }
-
-        System.out.println("--- Rented Vehicles ---");
-        if (filtered.isEmpty()) {
-            System.out.println("No vehicles are currently rented out.");
-            System.out.println();
-            return;
-        }
-        showAll(filtered);
-    }
 }

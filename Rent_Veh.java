@@ -21,11 +21,11 @@ public class Rent_Veh {
                     System.out.println("Total Rental Cost:\t\tPhp " + String.format("%.2f", tot_rate));
                     System.out.println("Availability Status:\tRented");
                 } else {
-                    System.out.println("Vehicle Not Available At The Moment!");
+                    System.out.println("Vehicle not available!");
                 }
                 return;
             }
         }
-        System.out.println("Vehicle Not Found in the Roster!");
+        System.out.println("Vehicle not found!");
     }
 }

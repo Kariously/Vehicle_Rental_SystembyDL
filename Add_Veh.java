@@ -2,7 +2,6 @@ import java.util.ArrayList;
 
 public class Add_Veh {
     private ArrayList<Vehicle> vehicles = new ArrayList<Vehicle>();
-
     public void addCar(String plateNum, String model, double baseRate, boolean available, int seats) {
         vehicles.add(new Car(plateNum, model, baseRate, available, seats));
     }
@@ -11,7 +10,7 @@ public class Add_Veh {
         vehicles.add(new Motorcycle(plateNum, model, baseRate, available, cc));
     }
 
-    public void addVan(String plateNum, String model, double baseRate, boolean available, double cargoCapacity) {
+    public void addVan(String plateNum, String model, double baseRate, boolean available, int cargoCapacity) {
         vehicles.add(new Van(plateNum, model, baseRate, available, cargoCapacity));
     }
 
@@ -19,6 +18,7 @@ public class Add_Veh {
         return vehicles;
     }
 
+    // Convenience list, used for plate-number duplicate checks and lookups
     public ArrayList<String> getPlateNumbers() {
         ArrayList<String> plates = new ArrayList<String>();
         for (Vehicle v : vehicles) {

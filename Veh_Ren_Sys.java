@@ -196,8 +196,6 @@ public class Veh_Ren_Sys {
         return false;
     }
 
-    // Used for RENTING/RETURNING: just needs to look like a real plate,
-    // it does NOT need to be unique (it should already exist in the roster).
     public static String getValidPlateNum(Scanner sc, String prompt) {
         String res = "";
         boolean again = true;
@@ -249,8 +247,7 @@ public class Veh_Ren_Sys {
         double baseperday;
         int carseats = 0;
         int cc = 0;
-        double cargo = 0;
-        int counter =0;
+        int cargo = 0;
 
         Add_Veh adder = new Add_Veh();
         View_Veh viewer = new View_Veh();
@@ -272,7 +269,6 @@ public class Veh_Ren_Sys {
             switch (choice) {
                 case 1:
                     System.out.println("\n=== ADD VEHICLE ===");
-                    counter+=1;
                     veh_type = getValidType(sc, "Enter vehicle type: ", "Car|Van|Motorcycle");
 
                     if (veh_type.equalsIgnoreCase("car")) {
@@ -281,6 +277,7 @@ public class Veh_Ren_Sys {
                         mod = getValidString(sc, "Enter the model of the vehicle: ").toUpperCase();
                         baseperday = getValidBase(sc, "Enter the base rate per day: ");
                         adder.addCar(plate_num, mod, baseperday, true, carseats);
+                        System.out.println("Vehicle added successfully!");
 
                     } else if (veh_type.equalsIgnoreCase("motorcycle")) {
                         plate_num = getPlateNumforMotor(sc, "Enter plate number(LL-DDDDD; allow spaces/no space): ", adder.getPlateNumbers()).toUpperCase();
@@ -288,13 +285,15 @@ public class Veh_Ren_Sys {
                         mod = getValidString(sc, "Enter the model of the vehicle: ").toUpperCase();
                         baseperday = getValidBase(sc, "Enter the base rate per day: ");
                         adder.addMotorcycle(plate_num, mod, baseperday, true, cc);
+                        System.out.println("Vehicle added successfully!");
 
                     } else if (veh_type.equalsIgnoreCase("van")) {
                         plate_num = getPlateNumforCar(sc, "Enter plate number(LLL-DDDD; allow spaces/no space): ", adder.getPlateNumbers()).toUpperCase();
-                        cargo = getValidBase(sc, "Enter the cargo capacity (kg) for the van: ");
+                        cargo = getValidInt(sc, "Enter the cargo capacity (kg) for the van: ", 1, Integer.MAX_VALUE);
                         mod = getValidString(sc, "Enter the model of the vehicle: ").toUpperCase();
                         baseperday = getValidBase(sc, "Enter the base rate per day: ");
                         adder.addVan(plate_num, mod, baseperday, true, cargo);
+                        System.out.println("Vehicle added successfully!");
                     }
 
                     System.out.println("=====================\n");
@@ -308,22 +307,12 @@ public class Veh_Ren_Sys {
 
                 case 3:
                     System.out.println("\n=== RENT A VEHICLE ====");
-                    if (counter==0) {
-                        System.out.println("No Vehicles Added for Rent!");
-                        System.out.println("=====================\n");
-                        break;
-                    }
                     renter.rent(adder.getVehicles(), sc);
                     System.out.println("=====================\n");
                     break;
 
                 case 4:
                     System.out.println("\n=== RETURN A VEHICLE ===");
-                    if (counter==0) {
-                        System.out.println("No Vehicles Added for Returning!");
-                        System.out.println("=====================\n");
-                        break;
-                    }
                     returner.ret_veh(adder.getVehicles(), sc);
                     break;
 

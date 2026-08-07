@@ -10,14 +10,13 @@ public class Return_Veh {
             if (v.getPlateNum().equalsIgnoreCase(foundplate)) {
                 if (!v.isAvailable()) {
                     v.setAvailable(true);
-                    System.out.println("Vehicle Successfully Returned!");
-                    System.out.println("Thank you for using our service!\n");
+                    System.out.println("Vehicle returned successfully!");
                 } else {
-                    System.out.println("Vehicle is not rented at the moment.\n");
+                    System.out.println("Vehicle was not rented.");
                 }
                 return;
             }
         }
-        System.out.println("Vehicle not found!\n");
+        System.out.println("Vehicle not found!");
     }
 }

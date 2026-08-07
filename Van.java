@@ -1,17 +1,17 @@
 public class Van extends Vehicle {
-    private double cargoCapacity;
+    private int cargoCapacity;
 
-    public Van(String plateNum, String model, double baseRate, boolean available, double cargoCapacity) {
+    public Van(String plateNum, String model, double baseRate, boolean available, int cargoCapacity) {
         super("Van", plateNum, model, baseRate, available);
         this.cargoCapacity = cargoCapacity;
     }
 
-    public double getCargoCapacity() {
+    public int getCargoCapacity() {
         return cargoCapacity;
     }
 
     @Override
     public String getExtraInfo() {
-        return String.format("%.0f kg Cargo", cargoCapacity);
+        return cargoCapacity + " kg Cargo";
     }
 }
